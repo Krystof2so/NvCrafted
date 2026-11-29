@@ -29,5 +29,5 @@ return {
 	-- Python
 	"pyright",
 	-- "ruff", => géré par conform.nvim et tools.lua
-	"rust_analyzer", -- Rust
+	-- "rust_analyzer", => géré par Rustacean.nvim
 }
