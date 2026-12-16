@@ -40,10 +40,10 @@ api.nvim_create_autocmd("BufReadPost", {
 -- Ouvre les buffers d'aide en split vertical à droite
 api.nvim_create_autocmd("FileType", {
 	group = general_group,
-	pattern = { "help", "markdown" }, -- Spécifique aux buffers d'aide
+	pattern = "help", -- Spécifique aux buffers d'aide
 	callback = function()
 		vim.cmd("wincmd L") -- déplace le split en vertical à droite
-		vim.api.nvim_win_set_width(0, 85) -- largeur fixe, lisible sans être envahissante
+		vim.api.nvim_win_set_resize(0, 85) -- largeur fixe, lisible sans être envahissante
 	end,
 })
 
@@ -52,7 +52,7 @@ api.nvim_create_autocmd("TextYankPost", {
 	group = general_group,
 	pattern = "*",
 	callback = function()
-		vim.hl.on_yank({ higroup = "Visual", timeout = 150 })
+		vim.hl.hl_op({ higroup = "Visual", timeout = 150 })
 	end,
 })
 
@@ -101,7 +101,7 @@ api.nvim_create_autocmd("VimResized", {
 -- Fermeture rapide des buffers utilitaires ('q' au lieu de ':q')
 api.nvim_create_autocmd("FileType", {
 	group = ui_group,
-	pattern = { "man", "qf", "lspinfo", "checkhealth", "help", "markdown" },
+	pattern = { "man", "qf", "lspinfo", "checkhealth", "help" },
 	callback = function()
 		vim.keymap.set("n", "q", "<cmd>close<CR>", {
 			buffer = true,
