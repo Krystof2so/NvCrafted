@@ -17,7 +17,6 @@
 -- * - une excellente lisibilité                                            *
 -- * - une scalabilité propre au framework NvCrafted                        *
 -- **************************************************************************
--- FIX: Conflit rust_analyzer + rustaceanvim
 
 return {
 	-- HTML/CSS
@@ -28,6 +27,6 @@ return {
 	"lua_ls", -- Lua
 	-- Python
 	"pyright",
-	-- "ruff", => géré par conform.nvim et tools.lua
+	"ruff", -- géré par conform.nvim et tools.lua
 	-- "rust_analyzer", => géré par Rustacean.nvim
 }
