@@ -5,11 +5,12 @@
 -- * La configuration réelle est déléguée à                         *
 -- * core/format/conform.lua (convention spécification/déclaration) *
 -- ******************************************************************
--- FIX: Retour de la configuration ???
+
 return {
 	{
 		"stevearc/conform.nvim",
 		event = "BufWritePre",
+		cmd = { "ConformInfo" },
 		-- On utilise la configuration centralisée du module core.format.conform
 		opts = function()
 			require("core.format.conform").setup()
