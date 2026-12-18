@@ -20,7 +20,7 @@ function M.setup()
 	hl(0, "WhichKeySeparator", { link = "Comment" })
 	hl(0, "WhichKeyValue", { link = "Comment" })
 	hl(0, "WhichKeyBorder", { link = "FloatBorder" })
-	hl(0, "NormalFloat", { link = "Normal" })
+	hl(0, "WhichKeyNormal", { link = "Normal" })
 end
 
 return M
