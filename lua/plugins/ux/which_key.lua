@@ -13,7 +13,7 @@ return {
 			"echasnovski/mini.icons",
 		},
 		opts = { -- configuration personnalisée
-			presets = "helix",
+			preset = "helix",
 			win = {
 				border = "rounded",
 				no_overlap = false,
@@ -36,8 +36,5 @@ return {
 				desc = "Buffer Local Keymaps (which-key)",
 			},
 		},
-		config = function(_, opts)
-			require("which-key").setup(opts)
-		end,
 	},
 }
