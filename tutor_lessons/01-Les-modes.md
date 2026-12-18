@@ -1,7 +1,7 @@
-## Leçon 1 — Les modes de Neovim
+# Leçon 1 — Les modes de Neovim
 
 > Neovim Tutor · Niveau : Grand débutant
-> Navigation : <]l> leçon suivante · <[l> leçon précédente · <q> quitter
+> Navigation : `]l` leçon suivante · `[l` leçon précédente · `q` quitter
 
 ---
 
@@ -26,8 +26,8 @@ Il est à penser comme à un "mode de commande". Chaque touche est un ordre donn
 
 Pour y revenir depuis n'importe quel autre mode :
 
-<Esc> : retour au mode Normal (toujours)
-<C-[> : équivalent à <Esc>
+`Esc` : retour au mode Normal (toujours)
+`C-[` : équivalent à `Esc`
 
 ---
 
@@ -48,7 +48,7 @@ C'est avec ce mode que nous écrivons du texte, au même titre qu'un éditeur cl
 └────────────────────────────────────────────────────────┘
 ```
 
-Le bas de l'écran affiche "-- INSERT --" quand nous sommes dans ce mode.
+La barre d'état (en bas à gauche) affiche `INSERT`.
 
 ---
 
@@ -82,16 +82,16 @@ Une fois la sélection faite, nous pouvons réaliser certaines opérations :
 Permet d'exécuter des commandes Neovim en tapant `:`.
 
 ```txt
-┌────────────────────────────────────────────────────────────┐
-│    :w      ──►    Sauvegarder le fichier                   │
-│    :q      ──►    Quitter                                  │
-│    :wq     ──►    Sauvegarder et quitter                   │
-│    :q!     ──►    Quitter sans sauvegarder (force)         │
-│    :help   ──►    Création d'une nouvelle ligne en dessous │
-└────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────┐
+│    :w      ──►    Sauvegarder le fichier           │
+│    :q      ──►    Quitter                          │
+│    :wq     ──►    Sauvegarder et quitter           │
+│    :q!     ──►    Quitter sans sauvegarder (force) │
+│    :help   ──►    Ouvrir l'aide de Neovim          │
+└────────────────────────────────────────────────────┘
 ```
 
-Le curseur se déplace en bas de l'écran sur la ligne de commande (avec NvCrafted, c'est une boîte de dialogue qui s'ouvre avec une `invit` en forme de crayon).
+Le curseur saute en bas de l'écran : avec Noice, la ligne de commande est une fenêtre centrée en haut (avec NvCrafted, c'est une boîte de dialogue qui s'ouvre avec une invite en forme de crayon).
 
 Appuyer sur `<Esc>` pour annuler et revenir au mode Normal.
 
@@ -121,8 +121,8 @@ Le texte ci-dessous contient une faute. La corriger :
 
 Instructions :
 
-1. Placer le curseur sur la première lettre du mot `édituer`
-2. Appuie sur `cw` (`cw` = `change word`, pour effacer le mot et entrer en mode Insert
+1. Placer le curseur sur la première lettre du mot `éditeur`
+2. Appuyer sur `cw` (`cw` = `change word`, pour effacer le mot et entrer en mode Insert)
 3. Taper `éditeur`
 4. Appuyer sur `<Esc>` pour revenir en mode Normal
 
@@ -150,7 +150,7 @@ Instructions :
 
 1. Appuyer sur `:` — Le curseur saute en bas de l'écran (ouverture d'une boîte de dialogue avec NvCrafted)
 2. Taper `echo "Bonjour depuis Neovim !"` puis `<Enter>`
-3. Affichage du le message en bas (dans une boîte de notification avec NvCrafted)
+3. Message annoncé en bas (avec NvCrafted il apparaît dans une notification - haut droit)
 
 ---
 

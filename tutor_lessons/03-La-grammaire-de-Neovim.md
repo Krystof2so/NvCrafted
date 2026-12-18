@@ -58,7 +58,7 @@ Les mouvements vus en leçon 2 (`w`, `b`, `e`, `$`, `0`, `G`…) servent aussi d
 │    y$    ──►    Copier du curseur jusqu'à la fin de la ligne         │
 │    yG    ──►    Copier du curseur jusqu'à la fin du fichier          │
 │                                                                      │
-│    cw    ──►    Changer jusqu'au mot suivant (puis mode Insert)      │
+│    cw    ──►    Changer jusqu'à la fin du mot (puis mode Insert)     │
 │    c$    ──►    Changer jusqu'à la fin de la ligne (puis Insert)     │
 │    cG    ──►    Changer jusqu'à la fin du fichier (puis Insert)      │
 │                                                                      │
@@ -141,7 +141,7 @@ Les deux compteurs se multiplient si les deux sont présents.
 
 ---
 
-### Exercice 1 — Supprimer des mots
+### Exercice 1 — Supprimer des espaces
 
 Le texte ci-dessous contient des mots en trop. Les supprimer avec `dw`.
 
@@ -149,11 +149,9 @@ Le texte ci-dessous contient des mots en trop. Les supprimer avec `dw`.
 
 Instructions :
 
-1. Placer le curseur sur le premier espace superflu (entre `chat` et `noir`)
+1. Placer le curseur sur le deuxième espace (entre `chat` et `noir`)
 2. Utiliser `dw` pour supprimer le mot en trop
 3. Répéter jusqu'à obtenir : `Le chat noir et blanc saute par-dessus la clôture.`
-
-💡 Essayer `3dw` pour supprimer plusieurs mots d'un coup.
 
 ---
 
