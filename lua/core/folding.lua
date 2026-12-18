@@ -26,8 +26,8 @@ local M = {}
 -- Reconnaître une ligne de documentation :
 -- Utilisation de motifs Lua ()
 -- '^%s*' => début de ligne puis espaces (indentation)
--- '///[^/]' => trois antislashs suivis d'un caractère autre qu'un antislash
--- '///$' => trois antislash + fin de ligne
+-- '///[^/]' => trois slash suivis d'un caractère autre qu'un slash
+-- '///$' => trois slash + fin de ligne
 -- '//!' => Pour la documentation générale de la crate
 ---@param line any
 ---@return boolean
@@ -116,7 +116,7 @@ local function fold_rust_docs(win, buf, tries)
 end
 
 function M.setup()
-	-- Valeurs par défaut (les fichiers s'ouvrent d&pliés pas défaut):
+	-- Valeurs par défaut (les fichiers s'ouvrent dépliés pas défaut):
 	vim.o.foldenable = true -- Active le repliement
 	vim.o.foldlevel = 99 -- Rien n'est replié par défaut (0 pour avoir tout de replié)
 	vim.o.foldlevelstart = 99 -- Idem (au lancement du fichier)
