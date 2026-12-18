@@ -20,8 +20,7 @@
 -- *                                                                    *
 -- * + Mapping généraux avec fonctionnalités spécifiques                *
 -- **********************************************************************
--- TODO : Réorganiser avec redécoucage en plusieurs fichiers
--- + Mise à jour 'docs/commandes-et-raccourcis-'
+
 vim.g.mapleader = " "
 local map = vim.keymap.set
 local title_preview = "Aperçu du fichier"
@@ -308,7 +307,7 @@ vim.api.nvim_create_autocmd("User", {
 			{ "<leader>n", group = "Navigation", icon = "󰋜 " },
 			{ "<leader>d", group = "Diagnostics", icon = "󰋼 " },
 			{ "<leader>x", group = "UI/UX", icon = "󰏘 " },
-			{ "<leader>m", group = "Curseurs", icon = "󰳽 " },
+			{ "<leader>m", group = "Multi-curseurs", icon = "󰳽 " },
 			{ "<leader>p", group = "Profil", icon = "󰒓 " },
 			{ "<leader>g", group = "Git/Github", icon = "󰊢 " },
 
@@ -381,7 +380,6 @@ vim.api.nvim_create_autocmd("User", {
 			-- ----------------------------------------------------------------
 			-- <leader>m - Multi-curseurs
 			-- ----------------------------------------------------------------
-			{ "<leader>m", group = "Multi-curseurs", icon = "󰬸 " },
 			{ "<leader>ma", desc = "Curseurs sur toutes les occurrences", icon = "󰆏 " },
 			{ "<leader>mj", desc = "Ajouter un curseur en dessous", icon = "󰁅 " },
 			{ "<leader>mp", desc = "Poser/retirer un curseur ici", icon = "󰐃 " },
