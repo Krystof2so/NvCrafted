@@ -9,8 +9,7 @@
 -- * Ce fichier ne contient *aucune configuration spécifique* à un serveur, il   *
 -- * se contente d'orchestrer proprement l'ensemble.                             *
 -- *******************************************************************************
--- FIX: Le fichier applique on_attach et capabilities deux fois,
--- ce qui déclenche les mappings en double et appelle highlights.setup()
+
 return {
 	{
 		"neovim/nvim-lspconfig",
@@ -29,7 +28,7 @@ return {
 			})
 
 			-- 2. Surcouches optionnelles : uniquement ce qui diffère du socle commun
-			for _, server in pairs(servers) do
+			for _, server in ipairs(servers) do
 				local ok, overlay = pcall(require, "plugins.lsp.config." .. server)
 				if ok and type(overlay) == "table" then
 					vim.lsp.config(server, overlay)
