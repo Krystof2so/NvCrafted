@@ -392,7 +392,6 @@ vim.api.nvim_create_autocmd("User", {
 			{ "<leader>pu", desc = "Vérifier la mise à jour des plugins", icon = "󰒿 " },
 			{ "<leader>ps", desc = "Synchroniser", icon = "󰓦 " },
 			{ "<leader>po", desc = "Options Neovim", icon = "󰒓 " },
-
 		}, { prefix = "<leader>", mode = "n" })
 	end,
 })

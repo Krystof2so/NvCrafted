@@ -45,7 +45,7 @@ return {
 							---@diagnostic disable-next-line: undefined-field
 							cond = noice_status.command.has,
 						},
-                        { 'location' },
+						{ "location" },
 					},
 					lualine_y = { "progress" },
 					lualine_z = {

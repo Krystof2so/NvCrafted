@@ -28,7 +28,7 @@ return {
 			-- Diagnostics
 			-- ===========
 			diagnostics = {
-				-- Pour que le serveur de langage reconnaisse certaines variables globales 
+				-- Pour que le serveur de langage reconnaisse certaines variables globales
 				globals = { "vim", "Snacks" },
 				unusedLocalExclude = { "_*" }, -- exclut les variables préfixées _ (convention)
 				disable = {}, -- rien de désactivé (tout voir)

@@ -4,7 +4,7 @@
 -- * 1. Récupère depuis GitHub le numéro de la dernière *
 -- *    version stable de Neovim                        *
 -- * 2. Compare avec la version installée               *
--- * 3. Notifie s'il existe une nouvelle version stable * 
+-- * 3. Notifie s'il existe une nouvelle version stable *
 -- *    au démarrage de neovim                          *
 -- *                                                    *
 -- * FIX: vim.notify() différé après VimEnter, pour     *

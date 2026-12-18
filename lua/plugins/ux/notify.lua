@@ -28,8 +28,8 @@ return {
 			vim.wo[win].cursorline = false
 		end,
 		render = "default", -- Icône + titre + message sur plusieurs lignes
-        minimum_width = 40, -- Largeur minimale
-        fps = 40, -- Images par seconde (animation)
+		minimum_width = 40, -- Largeur minimale
+		fps = 40, -- Images par seconde (animation)
 		top_down = true, -- notifications empilées depuis le haut à droite
 	},
 }

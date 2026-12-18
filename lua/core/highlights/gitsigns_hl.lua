@@ -35,7 +35,7 @@ function M.setup()
 
 	-- ================================================================
 	-- Signes de la gouttière (add / change / delete / changedelete /
-	-- topdelete / untracked) 
+	-- topdelete / untracked)
 	-- ================================================================
 	hl(0, "GitSignsAdd", { fg = p.info.hex })
 	hl(0, "GitSignsChange", { fg = p.warning.hex })
