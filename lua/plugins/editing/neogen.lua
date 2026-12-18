@@ -1,5 +1,5 @@
 -- ********************************************************
--- * lua/plugins/coding/neogen.lua                        *
+-- * lua/plugins/editing/neogen.lua                       *
 -- * GitHub : https://github.com/danymat/neogen           *
 -- *                                                      *
 -- * Génération automatique d'annotations et docstrings   *

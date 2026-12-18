@@ -1,5 +1,5 @@
 -- ************************************************************
--- * lua/plugins/ui/barbar.lua                                *
+-- * lua/plugins/appearance/barbar.lua                        *
 -- *                                                          *
 -- * barbar.nvim : gestion des onglets (tabline) de Neovim.   *
 -- * - Affichage des buffers ouverts sous forme d'onglets.    *

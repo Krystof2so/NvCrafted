@@ -1,11 +1,11 @@
--- *************************************************************
--- * lua/plugins/ui/zen_mode.lua                               *
--- *                                                           *
--- * Mode zen : fenêtre flottante plein écran sans distraction *
--- * - Twilight intégré : estompe le code hors du bloc courant *
+-- *************** **********************************************
+-- * lua/plugins/ux/zen_mode.lua                                *
+-- *                                                            *
+-- * Mode zen : fenêtre flottante plein écran sans distraction  *
+-- * - Twilight intégré : estompe le code hors du bloc courant  *
 -- * - Intégration WezTerm : augmentation de police en mode zen *
--- * - Numéros de ligne absolus et relatifs conservés          *
--- *************************************************************
+-- * - Numéros de ligne absolus et relatifs conservés           *
+-- **************************************************************
 
 return {
 	"folke/zen-mode.nvim",
@@ -39,18 +39,20 @@ return {
 			},
 		},
 		on_open = function(_)
-            local ft = vim.bo.filetype  -- Récupère le type du fichier ("" si pas de type)
-            if ft == "" then return end
-            -- Vérifie que le parser Tree-sitter existe pour ce filetype
+			local ft = vim.bo.filetype -- Récupère le type du fichier ("" si pas de type)
+			if ft == "" then
+				return
+			end
+			-- Vérifie que le parser Tree-sitter existe pour ce filetype
 			local ok = pcall(vim.treesitter.language.inspect, ft)
 			if ok then
 				require("twilight").enable()
 			end
 		end,
 		on_close = function()
-            pcall(function()
-                require("twilight").disable()
-            end)
+			pcall(function()
+				require("twilight").disable()
+			end)
 		end,
 	},
 }

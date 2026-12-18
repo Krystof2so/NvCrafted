@@ -1,5 +1,5 @@
 -- **************************************************************
--- * lua/plugins/themes/nordic.lua                              *
+-- * lua/plugins/appearance/nordic.lua                          *
 -- *                                                            *
 -- * Thème Nordic — disponible dans le picker de thèmes.        *
 -- * Chargé en lazy (non appliqué au démarrage).                *

@@ -11,9 +11,8 @@
 -- *   - boutons d'action                                                *
 -- *   - date et heure dynamique en français                             *
 -- *   - temps de démarrage                                              *
--- FIX: Highlights à transférer
 -- *                                                                     *
--- * Highlights : délégués à core/highlights/alpha_hl.lua                *
+-- * Highlights : délégués à plusieurs core/highlights/*_hl.lua          *
 -- * (groupes MyAsciiHeader, NvCraftedWelcome — inchangés)               *
 -- ***********************************************************************
 
@@ -83,12 +82,12 @@ function M.config()
 					desc = "Vérifier la configuration",
 					action = ":checkhealth",
 				},
-                {
-                    icon = "👨‍🔧",
-                    key = "c",
-                    desc = "Accès à la configuration de NvCrafted",
-                    action = ":exe 'edit' stdpath('config')",
-                },
+				{
+					icon = "👨‍🔧",
+					key = "c",
+					desc = "Accès à la configuration de NvCrafted",
+					action = ":exe 'edit' stdpath('config')",
+				},
 				{
 					icon = "🔄",
 					key = "u",
@@ -123,12 +122,12 @@ function M.config()
 					icon = "⌛",
 					key = "r",
 					desc = "Fichiers récents",
-                    action = function()
-                        require("telescope.builtin").oldfiles({
-                            prompt_title = "Fichiers récemment ouverts",
-                            preview_title = "Aperçu du fichier",
-                        })
-                    end,
+					action = function()
+						require("telescope.builtin").oldfiles({
+							prompt_title = "Fichiers récemment ouverts",
+							preview_title = "Aperçu du fichier",
+						})
+					end,
 				},
 				{
 					icon = "🔍",
@@ -171,7 +170,11 @@ function M.config()
 			-- 2. Message de bienvenue
 			{
 				text = {
-					{ "✨  Un Neovim prêt à l'emploi, pensé pour être compris et maîtrisé.  ✨", hl = "NvCraftedWelcome", align = "center" },
+					{
+						"✨  Un Neovim prêt à l'emploi, pensé pour être compris et maîtrisé.  ✨",
+						hl = "NvCraftedWelcome",
+						align = "center",
+					},
 				},
 				padding = 1,
 			},
@@ -185,7 +188,7 @@ function M.config()
 
 			-- 4. Date et heure
 			{
-			    text = datetime_fr(os.date("*t")),
+				text = datetime_fr(os.date("*t")),
 				hl = "Function",
 				align = "center",
 				padding = 1,

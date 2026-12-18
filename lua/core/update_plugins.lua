@@ -1,5 +1,5 @@
 -- **********************************************
--- * lua/core/updates.lua                       *
+-- * lua/core/update_plugins.lua                *
 -- * Notification des mises à jour de plugins   *
 -- **********************************************
 
@@ -73,15 +73,15 @@ end
 -- @param outdated table  liste des mises à jour disponibles
 -- @param silent boolean  si true, pas de notification "tout est à jour"
 local function _notify(outdated, silent)
-    local count = #outdated
+	local count = #outdated
 	if count > 0 then
-        -- Construction de la liste des plugins à mettre à jour
-        local lines = {}
-        for _, name in ipairs(outdated) do
-            table.insert(lines, "- " .. name)
-        end
-        local update = count == 1 and " mise à jour disponible :\n" or " mises à jour disponibles :\n"
-        local message = count .. update .. table.concat(lines, "\n")
+		-- Construction de la liste des plugins à mettre à jour
+		local lines = {}
+		for _, name in ipairs(outdated) do
+			table.insert(lines, "- " .. name)
+		end
+		local update = count == 1 and " mise à jour disponible :\n" or " mises à jour disponibles :\n"
+		local message = count .. update .. table.concat(lines, "\n")
 		vim.notify(message, vim.log.levels.WARN, { title = TITLE_NOTIFY })
 	elseif not silent then
 		vim.notify("Tous les plugins sont à jour", vim.log.levels.INFO, { title = TITLE_NOTIFY })

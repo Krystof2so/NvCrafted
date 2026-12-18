@@ -1,5 +1,5 @@
 -- *************************************************************
--- * plugins/ui/noice.lua                                      *
+-- * plugins/ux/noice.lua                                      *
 -- *                                                           *
 -- * Noice.nvim dans NvCrafted :                               *
 -- *   - Cmdline (popup centré avec icônes)                    *

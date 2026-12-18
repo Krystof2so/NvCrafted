@@ -14,13 +14,13 @@ function M.open()
 	-- Collecte des informations
 	-- =========================================================
 	local v = vim.version()
-	local uname = vim.uv.os_uname()
+	local uname = vim.uv.os_uname() or {}
 
 	-- Version de Neovim
 	local nvim_version = string.format("v%d.%d.%d", v.major, v.minor, v.patch)
 
 	-- Système d'exploitation (nom complet)
-	local os_name = uname.sysname
+	local os_name = uname.sysname or "inconnu"
 	if os_name == "Linux" then
 		-- Tente de lire /etc/os-release pour le nom de la distribution
 		local f = io.open("/etc/os-release", "r")
@@ -37,7 +37,7 @@ function M.open()
 	end
 
 	-- Version du kernel
-	local kernel = uname.release
+	local kernel = uname.release or "inconnu"
 
 	-- PID du processus Neovim
 	local pid = vim.uv.os_getpid()
@@ -74,17 +74,17 @@ function M.open()
 		end
 	end
 
-    -- Répertoire courant (deux niveaux maximum)
-    local cwd = vim.fn.getcwd()
-    local cwd_parts = vim.split(cwd, "/", { plain = true })
-    local cwd_display
-    if #cwd_parts >= 3 then
-        cwd_display = "…/" .. cwd_parts[#cwd_parts - 1] .. "/" .. cwd_parts[#cwd_parts]
-    elseif #cwd_parts == 2 then
-        cwd_display = cwd_parts[#cwd_parts - 1] .. "/" .. cwd_parts[#cwd_parts]
-    else
-        cwd_display = cwd
-    end
+	-- Répertoire courant (deux niveaux maximum)
+	local cwd = vim.fn.getcwd()
+	local cwd_parts = vim.split(cwd, "/", { plain = true })
+	local cwd_display
+	if #cwd_parts >= 3 then
+		cwd_display = "…/" .. cwd_parts[#cwd_parts - 1] .. "/" .. cwd_parts[#cwd_parts]
+	elseif #cwd_parts == 2 then
+		cwd_display = cwd_parts[#cwd_parts - 1] .. "/" .. cwd_parts[#cwd_parts]
+	else
+		cwd_display = cwd
+	end
 
 	-- =========================================================
 	-- Construction du contenu
@@ -106,39 +106,9 @@ function M.open()
 		"  " .. string.rep("─", 60),
 		"",
 		"  󰂚  PID du processus de Neovim :     " .. pid,
-        "  󰉖  Répertoire courant :             " .. cwd_display,
+		"  󰉖  Répertoire courant :             " .. cwd_display,
 		"",
 	}
-
-	--[[ -- =========================================================
-	-- Création et affichage dans un split vertical à droite (si snacks.win pas disponible)
-	-- =========================================================
-	local buf = vim.api.nvim_create_buf(false, true)
-	vim.bo[buf].buftype = "nofile"
-	vim.bo[buf].bufhidden = "wipe"
-	vim.bo[buf].swapfile = false
-	vim.bo[buf].modifiable = true
-
-	vim.api.nvim_buf_set_lines(buf, 0, -1, false, lines)
-	vim.bo[buf].modifiable = false
-
-	vim.cmd("botright vsplit")
-	local win = vim.api.nvim_get_current_win()
-	vim.api.nvim_win_set_buf(win, buf)
-	vim.api.nvim_win_set_width(win, 55)
-
-	-- Options de la fenêtre
-	vim.wo[win].number = false
-	vim.wo[win].relativenumber = false
-	vim.wo[win].signcolumn = "no"
-	vim.wo[win].wrap = false
-	vim.wo[win].cursorline = true
-
-	-- Fermeture avec q
-	vim.keymap.set("n", "q", "<cmd>close<CR>", {
-		buffer = buf,
-		silent = true,
-		desc = "Fermer les informations système", ]]
 
 	-- =========================================================
 	-- Affichage dans une fenêtre flottante via Snacks.win

@@ -17,7 +17,7 @@ function M.open()
 	local index_buf_list = 0
 
 	-- =========================================================
-	-- Lancement d'alpha.nvim
+	-- Lancement du dashboard
 	-- =========================================================
 	local function launch_snacks()
 		-- Ferme Neo-tree s'il est ouvert
@@ -30,9 +30,9 @@ function M.open()
 			pcall(vim.api.nvim_buf_delete, buf, { force = true })
 		end
 		Snacks.dashboard.open()
-        vim.defer_fn(function()
-            Snacks.dashboard.update()
-        end, 100)
+		vim.defer_fn(function()
+			Snacks.dashboard.update()
+		end, 100)
 	end
 
 	-- =========================================================
@@ -100,7 +100,7 @@ function M.open()
 	end
 
 	-- =========================================================
-	-- Logique de lancement d'alpha.nvim
+	-- Logique de lancement du dashboard
 	-- =========================================================
 	if #buffers_modified == 0 then -- Aucun buffer à modifier
 		launch_snacks()

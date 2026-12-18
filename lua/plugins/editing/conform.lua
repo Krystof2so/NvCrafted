@@ -1,5 +1,5 @@
 -- ******************************************************************
--- * plugins/coding/conform.lua                                     *
+-- * plugins/editing/conform.lua                                    *
 -- *                                                                *
 -- * Déclaration Lazy de conform.nvim.                              *
 -- * La configuration réelle est déléguée à                         *

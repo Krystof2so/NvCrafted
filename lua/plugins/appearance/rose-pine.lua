@@ -1,5 +1,5 @@
 -- *************************************************************
--- * lua/plugins/themes/rose-pine.lua                          *
+-- * lua/plugins/appearance/rose-pine.lua                      *
 -- *                                                           *
 -- * Rosé Pine — thème principal de NvCrafted                  *
 -- * Trois variantes disponibles :                             *

@@ -1,5 +1,5 @@
 -- **************************************************************************
--- * lua/plugins/lsp/servers.lua                                            *
+-- * lua/core/lsp/servers.lua                                               *
 -- *                                                                        *
 -- * Ce fichier constitue la "source de vérité*" des serveurs LSP utilisés  *
 -- * par NvCrafted.                                                         *

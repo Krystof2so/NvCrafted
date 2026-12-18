@@ -1,5 +1,5 @@
 -- *****************************************************************
--- * lua/plugins/coding/todo_comments.lua                          *
+-- * lua/plugins/editing/todo_comments.lu                          *
 -- * Github: https://github.com/folke/todo-comments.nvim/tree/main *
 -- *                                                               *
 -- * Permet de mettre en évidence et de rechercher dans la base de *

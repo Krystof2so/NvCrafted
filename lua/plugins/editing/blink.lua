@@ -1,5 +1,5 @@
 -- *********************************************************************
--- * plugins/coding/blink.lua                                          *
+-- * plugins/editing/blink.lua                                         *
 -- *                                                                   *
 -- * Complétion avec blink.nvim, intégrée avec LuaSnip et snippets     *
 -- * Configuration UX : menu et documentation flottante bien délimités *
