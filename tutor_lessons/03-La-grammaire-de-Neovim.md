@@ -189,7 +189,7 @@ Instructions :
 4. Passer en mode Insert (`cw` ou `i`) sur la copie et remplacer `Bonjour` par `Bonsoir`
 5. Résultat attendu :
 
-```
+```python
     function saluer()
         print("Bonjour !")
         print("Bonsoir !")
@@ -231,7 +231,7 @@ Instructions :
 2. Appuyer sur `3>>` pour indenter les 3 lignes d'un niveau
 3. Résultat attendu :
 
-```
+```python
     def calculer():
         résultat = 10 + 20
         print(résultat)
