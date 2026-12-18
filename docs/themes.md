@@ -14,11 +14,11 @@
 
 ## Highlights adaptatifs
 
-Les highlights de diagnostics LSP (erreurs, avertissements, infos, hints) s'adaptent automatiquement au thème actif. Le module `core/highlights/diagnostics.lua` détecte la famille du thème courant (`rose-pine`, `nordic`, `evergarden`) et applique la palette correspondante :
+Les highlights de diagnostics LSP (erreurs, avertissements, infos, hints) s'adaptent automatiquement au thème actif. Le module `core/highlights/diagnostics.lua` détecte la famille du thème courant (`rose-pine`, `nordic`, `everviolet`) et applique la palette correspondante :
 
 - **Rosé Pine** : délègue à la palette officielle du plugin (`love`, `gold`, `foam`, `iris`)
 - **Nordic** : palette Nord classique (`#BF616A`, `#EBCB8B`, `#8FBCBB`, `#81A1C1`)
-- **Evergarden** : palette Everforest adaptée
+- **Everviolet** : palette Everviolet adaptée
 - **Autres** : fallback vers les couleurs natives de Neovim
 
 Ce mécanisme est déclenché à deux moments :
@@ -105,7 +105,7 @@ M.available = {
     "rose-pine-moon",
     "rose-pine-dawn",
     "nordic",
-    "evergarden",
+    "everviolet",
     "mytheme",  -- nouveau thème
 }
 ```

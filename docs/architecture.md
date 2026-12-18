@@ -21,11 +21,12 @@ Cette contrainte devient une règle de conception : `core/` doit pouvoir s'exéc
 Les options, les _leaders_, les autocommandes et les raccourcis globaux sont garantis en place avant l'initialisation de tout _plugin_. C'est l'ordre observé dans `init.lua` :
 
 ```lua
+require("core.spell")
 require("core.options")
+require("core.theme")
 require("core.keymaps")
 require("core.autocmds")
--- puis seulement :
-require("lazy").setup("plugins")
+require("core.folding").setup()
 ```
 
 ---
@@ -63,22 +64,13 @@ Aucun _plugin_ n'est déclaré manuellement dans `plugins/init.lua`. Un scan aut
 
 ### Pourquoi
 
-Une déclaration manuelle imposerait de modifier `plugins/init.lua` à chaque ajout ou suppression de plugin. Avec le scan automatique,
-ajouter un fichier dans le bon sous-dossier suffit.
+Une déclaration manuelle imposerait de modifier `plugins/init.lua` à chaque ajout ou suppression de plugin. Avec le scan automatique, ajouter un fichier dans le bon sous-dossier suffit.
 
 `plugins/init.lua` ne connaît pas les _plugins_ — il connaît uniquement les _domaines fonctionnels_ (sous-dossiers).
 
 ### Fonctionnement
 
-```lua
--- Chaque sous-dossier devient une entrée Lazy :
---[[ { import = "plugins.coding" } ]]
-{ import = "plugins.ui" }
-{ import = "plugins.lsp" }
-{ import = "plugins.tools" }
-```
-
-**Lazy** se charge ensuite de résoudre tous les fichiers dans chaque sous-dossier.
+Voir les commentaires dans le fichier `plugins/init.lua`
 
 ---
 
@@ -88,16 +80,14 @@ ajouter un fichier dans le bon sous-dossier suffit.
 
 Certains _plugins_ dont la configuration implique de la logique métier sont scindés en deux fichiers :
 
-| Fichier                      | Rôle                            |
-| ---------------------------- | ------------------------------- |
-| `plugins/coding/conform.lua` | Déclaration **Lazy** uniquement |
-| `core/format/conform.lua`    | Logique réelle de configuration |
+| Fichier                       | Rôle                            |
+| ----------------------------- | ------------------------------- |
+| `plugins/editing/conform.lua` | Déclaration **Lazy** uniquement |
+| `core/format/conform.lua`     | Logique réelle de configuration |
 
 ### Pourquoi
 
 La logique de `conform.nvim` — sélection dynamique du formateur **Python**, formatage automatique à la sauvegarde via autocommands — ne se résume pas à des options statiques.
-
-Par exemple, pour la sélection dynamique du formateur **Python** : si **ruff_format** est disponible, on l'utilise, sinon on bascule sur **isort + black**.
 
 La placer dans `core/` permet :
 

@@ -19,6 +19,8 @@ Cinq réponses possibles, cinq domaines :
 | J'écris, je transforme, je génère du code          | `editing/`    |
 | L'éditeur interagit avec moi, m'assiste, m'oriente | `ux/`         |
 | NvCrafted se documente et s'enseigne lui-même      | `meta/`       |
+| Je gère les repos                                  | `git/`        |
+| Ma gestion des LSP                                 | `lsp/`        |
 
 Le domaine `lsp/` est un cas à part : il ne suit pas cette logique. Il est documenté séparément dans [docs/lSP-NvCrafted.md](./lSP-NvCrafted.md).
 
@@ -40,7 +42,6 @@ Un _plugin_ appartient à `appearance/` s'il modifie l'aspect visuel statique de
 
 | Fichier          | Plugin       | Justification                                          |
 | ---------------- | ------------ | ------------------------------------------------------ |
-| `alpha.lua`      | alpha-nvim   | Écran d'accueil — affiché passivement au démarrage     |
 | `barbar.lua`     | barbar.nvim  | _Tabline_ — affichage permanent des buffers ouverts    |
 | `lualine.lua`    | lualine.nvim | Barre de statut — affichage permanent sous le _buffer_ |
 | `nordic.lua`     | nordic.nvim  | Thème de couleurs                                      |
@@ -48,6 +49,38 @@ Un _plugin_ appartient à `appearance/` s'il modifie l'aspect visuel statique de
 | `rose-pine.lua`  | rose-pine    | Thème de couleurs — thème par défaut de NvCrafted      |
 
 > **Pourquoi les thèmes sont dans `appearance/` et non dans un dossier `themes/` dédié** : les fichiers de thèmes sont des _plugins_ **Lazy** comme les autres. Les isoler dans un sous-dossier séparé créerait une exception dans le système de scan automatique de `plugins/init.lua` sans bénéfice architectural. Un domaine par intention, sans exception.
+
+---
+
+## `plugins/git/` - Je gére les repos
+
+### Définition et critères
+
+Comme son nom l'indique : tout _plugin_ en lien avec le versionnement.
+
+
+| Fichier        | Plugin        | Justification                                                           |
+| -------------- | ------------- | ----------------------------------------------------------------------- |
+| `gitsigns.lua` | gitsigns.nvim | Intégration avancée du tampon de Git                                    |
+| `diffview.lua` | diffview.nvim | Interface permettant de parcourir les différences des fichiers modifiés |
+
+
+---
+
+## `plugins/lsp` - Ma gestion des LSP
+
+### Définition et critères
+
+Tout client ou installateur de serveur de langage.
+
+
+| Fichier            | Plugin                                       | Justification                                                                              |
+| ------------------ | -------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `init.lua`         | nvim-lspconfig                               | Orchestration                                                                              |
+| `mason.lua`        | mason, mason-lspconfig, mason-tool-installer | Les outils Mason                                                                           |
+| `symbol-usage.lua` | symbol-usage.nvim                            | Afficher les références, les définitions et les implémentations des symboles d'un document |
+| `rustaceanvim.lua` | rustaceanvim                                 | Client LSP Rust                                                          |
+
 
 ---
 
@@ -93,18 +126,20 @@ Un _plugin_ appartient à `editing/` s'il intervient directement dans l'acte d'�
 
 ### Plugins actuels
 
-| Fichier             | Plugin             | Justification                                                        |
-| ------------------- | ------------------ | -------------------------------------------------------------------- |
-| `autopairs.lua`     | nvim-autopairs     | Insère des paires à la frappe — mode insertion                       |
-| `blink.lua`         | blink.cmp          | Complétion — intervient directement pendant l'édition                |
-| `comment_nvim.lua`  | Comment.nvim       | Transforme des lignes en commentaires — action sur le code           |
-| `conform.lua`       | conform.nvim       | Formate le code à la sauvegarde                                      |
-| `lazydev.lua`       | lazydev.nvim       | Améliore la complétion LSP pour les fichiers **Lua**                 |
-| `multicursor.lua`   | multicursor.nvim   | Curseurs multiples                                                   |
-| `neogen.lua`        | neogen             | Génère des annotations — insère du code structuré                    |
-| `todo_comments.lua` | todo-comments.nvim | Surligne les marqueurs dans le code — lecture du code                |
-| `treesitter.lua`    | nvim-treesitter    | Analyse syntaxique — socle de l'édition intelligente                 |
-| `multicursor.lua`   | multicursor.nvim   | Répète l'édition à plusieurs endroits — intervient pendant la frappe |
+| Fichier               | Plugin               | Justification                                                        |
+| --------------------- | -------------------- | -------------------------------------------------------------------- |
+| `autopairs.lua`       | nvim-autopairs       | Insère des paires à la frappe — mode insertion                       |
+| `blink.lua`           | blink.cmp            | Complétion — intervient directement pendant l'édition                |
+| `comment_nvim.lua`    | Comment.nvim         | Transforme des lignes en commentaires — action sur le code           |
+| `conform.lua`         | conform.nvim         | Formate le code à la sauvegarde                                      |
+| `lazydev.lua`         | lazydev.nvim         | Améliore la complétion LSP pour les fichiers **Lua**                 |
+| `multicursor.lua`     | multicursor.nvim     | Curseurs multiples                                                   |
+| `neogen.lua`          | neogen               | Génère des annotations — insère du code structuré                    |
+| `render-markdown.lua` | render-markdown.nvim | Améliore l'affichage des fichiers markdown                           |
+| `todo_comments.lua`   | todo-comments.nvim   | Surligne les marqueurs dans le code — lecture du code                |
+| `treesitter.lua`      | nvim-treesitter      | Analyse syntaxique — socle de l'édition intelligente                 |
+| `multicursor.lua`     | multicursor.nvim     | Répète l'édition à plusieurs endroits — intervient pendant la frappe |
+
 
 ---
 
@@ -126,6 +161,8 @@ Un _plugin_ appartient à `ux/` s'il modifie la façon dont l'éditeur se compor
 | Fichier         | Plugin         | Justification                                                             |
 | --------------- | -------------- | ------------------------------------------------------------------------- |
 | `noice.lua`     | noice.nvim     | Remplace la _cmdline_ et les notifications — comment l'éditeur communique |
+| `notify.lua`    | notify.nvim    | Affichage des notifications                                           |
+| `snacks.lua`    | snacks.nvim    | Uniquement pour le _dashboard_                                        |
 | `which_key.lua` | which-key.nvim | Affiche les raccourcis disponibles — aide à la découvrabilité             |
 | `zen-mode.lua`  | zen-mode.nvim  | Réduit les distractions — adapte l'environnement au contexte              |
 

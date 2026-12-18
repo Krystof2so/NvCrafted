@@ -56,7 +56,7 @@ Les clés sémantiques disponibles dans chaque palette :
 | ------------ | --------------------------------------------------- |
 | `rose-pine`  | `rose-pine`, `rose-pine-moon`, `rose-pine-dawn`     |
 | `nordic`     | `nordic`                                            |
-| `evergarden` | `evergarden`                                        |
+| `everviolet` | `evergarden`                                        |
 | `default`    | Tout autre thème (fallback vers les groupes natifs) |
 
 ### API publique
@@ -82,11 +82,40 @@ local color = p.get_color("error") -- { group = "...", hex = "..." }
 
 ```lua
 function M.setup()
-    pcall(function() require("core.highlights.diagnostics").setup()   end)
-    pcall(function() require("core.highlights.todo_comments_hl").setup() end)
-    pcall(function() require("core.highlights.blink_hl").setup()         end)
-    pcall(function() require("core.highlights.which_key_hl").setup()     end)
-    pcall(function() require("core.highlights.neo_tree_hl").setup()      end)
+	pcall(function()
+		require("core.highlights.diagnostics").setup()
+	end)
+	pcall(function()
+		require("core.highlights.notify_hl").setup()
+	end)
+	pcall(function()
+		require("core.highlights.todo_comments_hl").setup()
+	end)
+	pcall(function()
+		require("core.highlights.blink_hl").setup()
+	end)
+	pcall(function()
+		require("core.highlights.which_key_hl").setup()
+	end)
+	pcall(function()
+		require("core.highlights.neo_tree_hl").setup()
+	end)
+	pcall(function()
+		require("core.highlights.telescope_hl").setup()
+	end)
+	pcall(function()
+		require("core.highlights.snacks_hl").setup()
+	end)
+	pcall(function()
+		require("core.highlights.gitsigns_hl").setup()
+	end)
+	pcall(function()
+		require("core.highlights.multicursor_hl").setup()
+	end)
+	-- Highlights pour le curseur
+	local p = require("core.highlights.themes").get()
+	vim.api.nvim_set_hl(0, "Cursor", { bg = p.error.hex })
+	vim.api.nvim_set_hl(0, "CursorIM", { bg = p.error.hex })
 end
 ```
 
