@@ -27,7 +27,7 @@ Une fois la structure posée, la maintenance se résume essentiellement à **ajo
 
 ## ⚙️Prérequis
 
-- **Neovim ≥ 0.12**
+- **Neovim ≥ 0.13**
 - [Lua](https://www.lua.org/) comme langage de configuration
 - **lazy.nvim** : gestionnaire de plugins
 - [mason.nvim](https://github.com/mason-org/mason.nvim) / [mason-lspconfig.nvim](https://github.com/mason-org/mason-lspconfig.nvim) : installation et gestion des LSP
@@ -91,7 +91,7 @@ nvim
 
 ⚠️**Note** :
 
-- Assurez-vous que Neovim ≥ 0.12 est installé.
+- Assurez-vous que Neovim ≥ 0.13 est installé.
 - Les polices Nerd Fonts sont requises pour une expérience optimale.
 
 ---

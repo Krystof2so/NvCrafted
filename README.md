@@ -91,7 +91,7 @@ Lazy.nvim will automatically install the plugins on the first run.
 
 ⚠️ **Note**:
 
-- Ensure Neovim ≥ 0.12 is installed.
+- Ensure Neovim ≥ 0.13 is installed.
 - Nerd Fonts are required for an optimal experience.
 
 ---
@@ -155,7 +155,7 @@ Key mappings are organised into 3 scopes based on their reach:
 - Plugin file: Contextual mappings (e.g. mappings inside a floating menu).
 - `core/lsp/on_attach.lua`: LSP‑specific mappings (e.g. `gd` to go to definition).
 
-For the full list of commands, see [Vim and Neovim commands](./docs/commandes-et-raccourcis-NvCrafted.md) et [NvCrafted‑specific commands and shortcuts](./docs/commandes-et-raccourcis-NvCrafted.md).
+For the full list of commands, see [Vim and Neovim commands](./docs/commandes-Vim-Neovim.md) et [NvCrafted‑specific commands and shortcuts](./docs/commandes-et-raccourcis-NvCrafted.md).
 
 ---
 

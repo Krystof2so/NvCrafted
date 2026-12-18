@@ -20,7 +20,7 @@ Cinq réponses possibles, cinq domaines :
 | L'éditeur interagit avec moi, m'assiste, m'oriente | `ux/`         |
 | NvCrafted se documente et s'enseigne lui-même      | `meta/`       |
 
-Le domaine `lsp/` est un cas à part : il ne suit pas cette logique. Il est documenté séparément dans `docs/lsp-nvcrafted.md`.
+Le domaine `lsp/` est un cas à part : il ne suit pas cette logique. Il est documenté séparément dans [docs/lSP-NvCrafted.md](./lSP-NvCrafted.md).
 
 ---
 
