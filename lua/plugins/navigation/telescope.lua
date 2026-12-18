@@ -1,6 +1,7 @@
 return {
 	"nvim-telescope/telescope.nvim",
-	tag = "v0.2.2", -- Vérifier la dernière version stable : https://github.com/nvim-telescope/telescope.nvim/tags
+	tag = "v0.2.1", -- Vérifier la dernière version stable : https://github.com/nvim-telescope/telescope.nvim/tags
+	cmd = "Telescope", -- Chargement à la demande
 	dependencies = {
 		"nvim-lua/plenary.nvim",
 		-- optionnel mais recommandé
@@ -41,5 +42,10 @@ return {
 			-- Configuration des extensions (cf. les README des extensions)
 			extensions = {},
 		}
+	end,
+	config = function(_, opts)
+		local telescope = require("telescope")
+		telescope.setup(opts)
+		pcall(telescope.load_extension, "fzf") -- active le tri natif (fzf)
 	end,
 }
