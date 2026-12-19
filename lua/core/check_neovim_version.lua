@@ -6,11 +6,6 @@
 -- * 2. Compare avec la version installée               *
 -- * 3. Notifie s'il existe une nouvelle version stable *
 -- *    au démarrage de neovim                          *
--- *                                                    *
--- * FIX: vim.notify() différé après VimEnter, pour     *
--- * laisser le temps à Noice (event = VeryLazy) de     *
--- * s'initialiser — évite le hit-enter-prompt causé par *
--- * cmdheight = 0 (core/options.lua).                  *
 -- ******************************************************
 
 local M = {}

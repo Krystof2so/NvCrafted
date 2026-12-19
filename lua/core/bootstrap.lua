@@ -13,12 +13,13 @@ local api = vim.api
 -- ========================================
 -- 1. Vérification de la version de Neovim
 -- ========================================
--- FIX: Décalage de version avec README
-local required_neovim_version = "0.12.0"
+local required_neovim_version = "0.13.0"
 if fn.has("nvim-" .. required_neovim_version) ~= 1 then
+	local nv_v = vim.version()
+	local current_version = string.format("%d.%d.%d", nv_v.major, nv_v.minor, nv_v.patch)
 	api.nvim_echo({
 		{ "NvCrafted nécessite Neovim >= " .. required_neovim_version .. "\n", "ErrorMsg" },
-		{ "Votre version : " .. vim.version().version .. "\n", "WarningMsg" },
+		{ "Votre version : " .. current_version .. "\n", "WarningMsg" },
 		{ "Appuyez sur une touche pour quitter...", "Normal" },
 	}, true, {})
 	fn.getchar()
