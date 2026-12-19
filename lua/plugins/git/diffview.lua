@@ -11,8 +11,8 @@
 
 return {
 	"sindrets/diffview.nvim",
-	-- Chargement différé : uniquement quand un buffer est ouvert
-	event = "BufReadPre",
+	-- Chargement différé : uniquement avec des appels de commandes
+	cmd = { "DiffviewFileHistory", "DiffviewOpen", "DiffviewClose", "DiffviewFocusFiles", "DiffviewLog", "DiffviewRefresh", "DiffviewToggleFiles" },
 
 	-- Options statiques :
 	opts = {

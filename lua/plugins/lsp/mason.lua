@@ -13,6 +13,7 @@ return {
 	-- Mason principal
 	{
 		"williamboman/mason.nvim",
+		event = { "BufReadPre", "BufNewFile" },
 		opts = {
 			ui = {
 				border = "rounded",
@@ -28,6 +29,7 @@ return {
 	-- Pont Mason ↔ nvim-lspconfig
 	{
 		"williamboman/mason-lspconfig.nvim",
+		event = { "BufReadPre", "BufNewFile" },
 		opts = {
 			-- Liste des serveurs LSP à installer automatiquement.
 			-- Elle est dérivée directement de la source de vérité
@@ -38,8 +40,8 @@ return {
 
 	{
 		"WhoIsSethDaniel/mason-tool-installer.nvim",
+		event = "VeryLazy",
 		opts = {
-			event = "VeryLazy",
 			-- Installation d'outils complémentaires (linter, formatter, etc.), via mason-tool-installer
 			-- (facultatif mais pratique)
 			ensure_installed = require("core.lsp.tools"),

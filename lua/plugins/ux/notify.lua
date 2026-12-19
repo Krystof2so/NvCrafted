@@ -6,6 +6,7 @@
 
 return {
 	"rcarriga/nvim-notify",
+	lazy = true,
 	opts = {
 		level = vim.log.levels.DEBUG, -- Tout sauf 'TRACE'
 		timeout = 3000, -- Durée d'affichage des notifications (3s)

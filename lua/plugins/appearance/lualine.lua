@@ -8,6 +8,7 @@
 return {
 	{
 		"nvim-lualine/lualine.nvim",
+		event = "VeryLazy",
 		dependencies = { "nvim-tree/nvim-web-devicons" },
 		config = function()
 			vim.api.nvim_set_hl(0, "LualineModified", { fg = "#D08770" }) -- highlight du symbole "modifié"

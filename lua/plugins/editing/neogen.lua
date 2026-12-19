@@ -14,7 +14,7 @@ return {
 		-- qui permet à Neogen de positionner les annotations
 		"nvim-treesitter/nvim-treesitter",
 	},
-	event = "BufReadPost",
+	lazy = true,
 	opts = {
 		-- ============================================================
 		-- Activation de l'intégration LuaSnip

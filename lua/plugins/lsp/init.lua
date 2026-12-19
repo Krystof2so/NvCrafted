@@ -13,6 +13,7 @@
 return {
 	{
 		"neovim/nvim-lspconfig",
+		event = { "BufReadPre", "BufNewFile" },
 		dependencies = {
 			-- Mason-lspconfig assure la cohérence entre les serveurs déclarés
 			-- et leur installation effective via Mason.
