@@ -43,7 +43,9 @@ api.nvim_create_autocmd("FileType", {
 	pattern = "help", -- Spécifique aux buffers d'aide
 	callback = function()
 		vim.cmd("wincmd L") -- déplace le split en vertical à droite
-		vim.api.nvim_win_set_resize(0, 85) -- largeur fixe, lisible sans être envahissante
+		-- largeur fixe à 85 colonnes, hauteur inchangée (-1)
+		-- ancre à droite : le bord collé à l'écran reste fixe, la fenêtre s'étend vers la gauche
+		vim.api.nvim_win_resize(0, 85, -1, { anchor = "right" }) -- largeur fixe, lisible sans être envahissante
 	end,
 })
 
