@@ -1214,6 +1214,8 @@ $XDG_STATE_HOME	starting.frx	/*$XDG_STATE_HOME*
 :breaklist	repeat.frx	/*:breaklist*
 :browse-set	options.frx	/*:browse-set*
 :changes	motion.frx	/*:changes*
+:che	health.frx	/*:che*
+:checkhealth	health.frx	/*:checkhealth*
 :cle	motion.frx	/*:cle*
 :clearjumps	motion.frx	/*:clearjumps*
 :colo	syntax.frx	/*:colo*
@@ -1630,6 +1632,7 @@ E50	syntax.frx	/*E50*
 E5003	options.frx	/*E5003*
 E5004	vimfn.frx	/*E5004*
 E5005	vimfn.frx	/*E5005*
+E5009	health.frx	/*E5009*
 E5030	vimfn.frx	/*E5030*
 E5031	vimfn.frx	/*E5031*
 E5080	options.frx	/*E5080*
@@ -2651,6 +2654,7 @@ g:filetype_csh	syntax.frx	/*g:filetype_csh*
 g:filetype_md	syntax.frx	/*g:filetype_md*
 g:filetype_r	syntax.frx	/*g:filetype_r*
 g:ft_man_folding_enable	filetype.frx	/*g:ft_man_folding_enable*
+g:health	health.frx	/*g:health*
 g:lf_shell_syntax	syntax.frx	/*g:lf_shell_syntax*
 g:loaded_node_provider	provider.frx	/*g:loaded_node_provider*
 g:loaded_perl_provider	provider.frx	/*g:loaded_perl_provider*
@@ -2813,6 +2817,11 @@ has-patch	vimfn.frx	/*has-patch*
 has_key()	vimfn.frx	/*has_key()*
 haslocaldir()	vimfn.frx	/*haslocaldir()*
 hasmapto()	vimfn.frx	/*hasmapto()*
+health	health.frx	/*health*
+health-commands	health.frx	/*health-commands*
+health-dev	health.frx	/*health-dev*
+health-usage	health.frx	/*health-usage*
+health.txt	health.frx	/*health.txt*
 help	helphelp.frx	/*help*
 help-buffer-options	helphelp.frx	/*help-buffer-options*
 help-codeblock	helphelp.frx	/*help-codeblock*
@@ -4470,6 +4479,12 @@ vim.glob	lua.frx	/*vim.glob*
 vim.glob.to_lpeg()	lua.frx	/*vim.glob.to_lpeg()*
 vim.go	lua.frx	/*vim.go*
 vim.gsplit()	lua.frx	/*vim.gsplit()*
+vim.health	health.frx	/*vim.health*
+vim.health.error()	health.frx	/*vim.health.error()*
+vim.health.info()	health.frx	/*vim.health.info()*
+vim.health.ok()	health.frx	/*vim.health.ok()*
+vim.health.start()	health.frx	/*vim.health.start()*
+vim.health.warn()	health.frx	/*vim.health.warn()*
 vim.hl	lua.frx	/*vim.hl*
 vim.hl.on_yank()	lua.frx	/*vim.hl.on_yank()*
 vim.hl.priorities	lua.frx	/*vim.hl.priorities*

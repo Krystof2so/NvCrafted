@@ -1,0 +1,174 @@
+*health.txt*               Nvim
+
+
+                 NVIM REFERENCE MANUAL
+
+
+                                       Taper |gO| pour voir le sommaire.
+
+==============================================================================
+Checkhealth                                                *vim.health* *health*
+
+vim.health est un cadre minimal pour aider les utilisateurs à diagnostiquer la
+configuration et toute autre condition d’environnement à laquelle un plugin
+pourrait être sensible. Nvim est livré avec des contrôles de santé pour la
+configuration, les performances, la prise en charge de Python, la prise en
+charge de Ruby, la prise en charge du presse-papiers, et plus encore.
+
+Pour exécuter tous les contrôles de santé, utilisez : >vim
+    :checkhealth
+<
+
+Les auteurs de plugins sont encouragés à écrire de nouveaux contrôles de santé.
+|health-dev|
+
+COMMANDS                                                     *health-commands*
+
+                                                           *:che* *:checkhealth*
+:che[ckhealth]  Lance tous les contrôles de santé.
+                                                                       *E5009*
+                Nvim s'appuie sur |$VIMRUNTIME|, 'runtimepath' et 'packpath'
+                pour retrouver les « fichiers d'exécution » standard
+                nécessaires à la coloration syntaxique, aux comportements
+                spécifiques aux types de fichiers et aux plugins standard
+                (notamment :checkhealth). Si les fichiers d'exécution sont
+                introuvables, ces fonctionnalités ne fonctionneront pas.
+
+:che[ckhealth] {plugins}
+                Lance un ou plusieurs contrôles d'intégrité pour un ou
+                plusieurs plugins. Par exemple, pour lancer uniquement le
+                contrôle d'intégrité standard de Nvim : >vim
+                        :checkhealth vim.health
+<
+                Pour exécuter les contrôles d'intégrité des plugins « foo »
+                et « bar » (en supposant qu'ils se trouvent dans le
+                'runtimepath' et qu'ils aient implémenté l'interface Lua
+                `require("foo.health").check()`) : >vim
+                        :checkhealth foo bar
+<
+                Pour effectuer des vérifications de l'état des sous-modules
+                Lua, utiliser la notation par points ou le caractère « * »
+                pour désigner tous les sous-modules. Par exemple, Nvim fournit
+                `vim.lsp` et `vim.treesitter` :  >vim
+                        :checkhealth vim.lsp vim.treesitter
+                        :checkhealth vim*
+<
+
+UTILISATION                                                       *health-usage*
+
+Mappages locaux dans la mémoire tampon de vérification de l'état :
+
+q               Ferme la fenêtre.
+
+Configuration globale :
+                                                                    *g:health*
+g:health  Dictionnaire comportant les clés facultatives suivantes :
+          - `style` (`'float'|nil`) À définir sur « float » pour afficher
+          :checkhealth dans une fenêtre flottante, au lieu du comportement par
+          défaut.
+
+          Exemple: >lua
+            vim.g.health = { style = 'float' }
+
+
+Configuration locale :
+
+Checkhealth définit le type de fichier tampon sur « checkhealth ». Vous
+pouvez personnaliser le tampon en gérant l'événement |FileType|. Par exemple,
+si vous ne souhaitez pas que des emojis apparaissent dans le rapport de
+santé : >vim
+    autocmd FileType checkhealth :set modifiable | silent! %s/\v( ?[^\x00-\x7F])//g
+<
+
+Il peut parfois s'avérer nécessaire de désactiver les avertissements relatifs
+aux types de fichiers si vous les avez définis de manière dynamique. Par exemple, avec le type de fichier `yaml.ansible` : >vim
+    autocmd FileType checkhealth :set modifiable | silent! g/Unknown filetype 'yaml\.ansible'/d
+<
+
+--------------------------------------------------------------------------------
+Créer un bilan de santé                                            *health-dev*
+
+Les « healthchecks » sont des fonctions qui vérifient l'environnement de
+l'utilisateur, la configuration ou tout autre prérequis important pour un
+plugin. Nvim est fourni avec des « healthchecks » dans :
+• $VIMRUNTIME/autoload/health/
+• $VIMRUNTIME/lua/vim/lsp/health.lua
+• $VIMRUNTIME/lua/vim/treesitter/health.lua
+• and more...
+
+Pour ajouter un nouveau contrôle d'intégrité à votre propre plugin, il suffit
+de créer un module « health.lua » dans 'runtimepath' qui renvoie un tableau
+contenant une fonction « check() ». Ensuite, |:checkhealth| détectera et
+appellera automatiquement cette fonction.
+
+Par exemple, si votre plugin s'appelle « foo », définissez votre module de
+vérification de l'état de santé à l'un des emplacements suivants (sur
+'runtimepath') :
+• lua/foo/health/init.lua
+• lua/foo/health.lua
+
+Si votre plugin fournit également un sous-module nommé « bar » pour lequel vous
+souhaitez un contrôle d'intégrité distinct, définissez ce contrôle à l'un des
+emplacements suivants :
+• lua/foo/bar/health/init.lua
+• lua/foo/bar/health.lua
+
+Tous ces modules de santé doivent renvoyer une table Lua contenant une
+fonction `check()`.
+
+Copiez cet exemple de code dans `lua/foo/health.lua`, en remplaçant « foo » dans
+le chemin d'accès par le nom de votre plugin : >lua
+    local M = {}
+
+    M.check = function()
+      vim.health.start("foo report")
+      -- S'assurer que les paramètres de la fonction de configuration sont corrects
+      if check_setup() then
+        vim.health.ok("Setup is correct")
+      else
+        vim.health.error("Setup is incorrect")
+      end
+      -- vérifier encore un peu
+      -- ...
+    end
+
+    return M
+<
+
+
+error({msg}, {...})                                       *vim.health.error()*
+    Signale une erreur.
+
+    Paramètres: ~
+      • {msg}  (`string`)
+      • {...}  (`string|string[]`) Conseils facultatifs
+
+info({msg})                                                *vim.health.info()*
+    Affiche un message d'information.
+
+    Paramètres: ~
+      • {msg}  (`string`)
+
+ok({msg})                                                    *vim.health.ok()*
+    Affiche un message indiquant que l'opération a « réussi ».
+
+    Paramètres: ~
+      • {msg}  (`string`)
+
+start({name})                                             *vim.health.start()*
+    Crée un nouveau rapport. La plupart des plugins ne devraient appeler cette
+    fonction qu'une seule fois, mais si vous souhaitez que différentes sections
+    apparaissent dans votre rapport, appelez-la une fois par section.
+
+    Paramètres: ~
+      • {name}  (`string`)
+
+warn({msg}, {...})                                         *vim.health.warn()*
+    Signale un avertissement.
+
+    Paramètres: ~
+      • {msg}  (`string`)
+      • {...}  (`string|string[]`) Conseils facultatifs
+
+
+ vim:tw=78:ts=8:sw=4:sts=4:et:ft=help:norl:
