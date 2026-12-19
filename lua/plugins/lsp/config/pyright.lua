@@ -1,5 +1,4 @@
 -- lua/plugins/lsp/config/pyright.lua
--- FIX: pythonPath en dur ==> problème des environnements non .venv
 return {
 	settings = {
 		python = {
