@@ -1,7 +1,7 @@
 ## Leçon 2 — Les bases de la navigation dans Neovim
 
 > Neovim Tutor · Niveau : Grand débutant
-> Navigation : <]l> leçon suivante · <[l> leçon précédente · <q> quitter
+> Navigation : `]l` leçon suivante · `[l` leçon précédente · `q` quitter
 
 ---
 
@@ -50,8 +50,8 @@ Exemple :
 │   est sur "Bonjour" :                                     │
 │                                                           │
 │    w   ──►    Place le curseur sur "tout"                 │
-│    r   ──►    Place le curseur sur le "r" de "bonjour"    │
-│    b   ──►    Revient au début de "bonjour"               │
+│    e   ──►    Place le curseur sur le "r" de "Bonjour"    │
+│    b   ──►    Revient au début de "Bonjour"               │
 └───────────────────────────────────────────────────────────┘
 ```
 
@@ -78,7 +78,7 @@ Pour naviguer écran par écran :
 ```txt
 ┌─────────────────────────────────────────────────────────────────────────────────┐
 │    <Ctrl-f>    ──►    Fait défiler l'écran d'une page vers le bas (`forward`)   │
-│    <Ctrl-b>    ──►    Fait défiler l'écran d'une page vers le haut (`backword`) │
+│    <Ctrl-b>    ──►    Fait défiler l'écran d'une page vers le haut (`backward`) │
 │    <Ctrl-d>    ──►    Fait défiler l'écran d'une demi-page vers le bas          │
 │    <Ctrl-u>    ──►    Fait défiler l'écran d'une demi-page vers le haut         │
 └─────────────────────────────────────────────────────────────────────────────────┘

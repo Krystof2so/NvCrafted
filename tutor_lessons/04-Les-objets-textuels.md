@@ -192,7 +192,7 @@ Instructions :
 3. Taper `langage`, puis `<Esc>`
 4. Répéter avec `APPRECIE` → `apprécié`, `CLARTE` → `clarté`, `LISIBILITE` → `lisibilité`
 
-💡 Comparer avec `cw` : `cw` supprime du curseur jusqu'au mot suivant.
+💡 Comparer avec `cw` : `cw` supprime du curseur jusqu'à la fin du mot suivant.
 `ciw` supprime le mot entier, sans se soucier de la position du curseur.
 
 ---
@@ -235,7 +235,7 @@ Résultat attendu pour chaque ligne :
     traiter(tout, ceci, doit, disparaître, avec, les, parenthèses)
 ```
 
-4. Appliquer `di(` ou `da(` sur la troisième ligne selon le résultat souhaité
+4. Appliquer `di(` ou `da(` sur la troisième ligne donne le résultat attendu.
 
 ---
 
@@ -254,7 +254,8 @@ Instructions :
 1. Placer le curseur n'importe où dans le premier paragraphe
 2. Appuyer sur `yip` pour copier le paragraphe entier
 3. Placer le curseur sur la dernière ligne du fichier
-4. Appuyer sur `p` pour coller le paragraphe
+4. Créer une ligne vide avant de coller : `o` + `Esc`
+5. Appuyer sur `p` pour coller le paragraphe
 
 ---
 
