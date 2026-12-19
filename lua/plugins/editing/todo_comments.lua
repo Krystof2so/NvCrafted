@@ -11,6 +11,8 @@ return {
 		"folke/todo-comments.nvim",
 		event = "VimEnter", -- A l'ouverture de Neovim
 		dependencies = { "nvim-lua/plenary.nvim" },
-		opts = {},
+		opts = function()
+			return require("core.todo_comments").opts()
+		end,
 	},
 }
