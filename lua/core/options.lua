@@ -131,3 +131,8 @@ opt.wrap = true -- bool : Activer le retour automatique à la ligne à l'afficha
 -- * 14. Correction orthographique *
 -- *********************************
 opt.spell = false -- bool : Activation uniquement selon contexte via auto-commandes
+
+-- *****************************
+-- * 15. Bilan de santé        *
+-- *****************************
+vim.g.health = { style = "float" } -- table : :checkhealth s'ouvre dans une fenêtre flottante

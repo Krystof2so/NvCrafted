@@ -80,7 +80,7 @@ function M.config()
 					icon = "✅",
 					key = "s",
 					desc = "Vérifier la configuration",
-					action = ":checkhealth",
+					action = ":checkhealth nvcrafted",
 				},
 				{
 					icon = "👨‍🔧",
