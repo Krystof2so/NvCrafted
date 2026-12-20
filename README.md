@@ -21,7 +21,8 @@ The main goals of the project are:
 
 Once the structure is in place, maintenance essentially boils down to **adding or adjusting modules**, without modifying the core of the configuration.
 
-(This project is still under construction…)
+This project is still under construction…
+To join a discussion thread about the project, go to the Disdord server named [SetupYourSkills](https://discord.com/invite/zgfkXP4XNz)
 
 ---
 

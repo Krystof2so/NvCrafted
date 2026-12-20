@@ -21,7 +21,8 @@ Les objectifs principaux du projet sont :
 
 Une fois la structure posée, la maintenance se résume essentiellement à **ajouter ou ajuster des modules**, sans modifier le cœur de la configuration.
 
-(Ce projet demeure en construction...)
+Ce projet demeure en construction...
+Pour rejoindre un fil de discussion consacré au projet, se rendre sur le serveur Discord nommé [SetupYourSkills](https://discord.com/invite/zgfkXP4XNz).
 
 ---
 
