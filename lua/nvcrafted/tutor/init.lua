@@ -274,7 +274,7 @@ function M.open(lesson_id)
 	vim.cmd("botright vsplit")
 	state.win = vim.api.nvim_get_current_win()
 	vim.api.nvim_win_set_buf(state.win, state.buf)
-	vim.api.nvim_win_set_width(state.win, M.config.width)
+	vim.api.nvim_win_resize(state.win, M.config.width, -1, { anchor = "right" }) -- largeur fixe, lisible sans être envahissante
 
 	-- Options de la fenêtre (pas de numéros de ligne, wrap, etc.)
 	local wo = vim.wo[state.win]

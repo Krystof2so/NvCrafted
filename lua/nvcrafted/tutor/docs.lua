@@ -332,7 +332,7 @@ function M._create_win()
 	vim.cmd("botright vsplit")
 	state.win = vim.api.nvim_get_current_win()
 	vim.api.nvim_win_set_buf(state.win, state.buf)
-	vim.api.nvim_win_set_width(state.win, 90)
+	vim.api.nvim_win_resize(0, 90, -1, { anchor = "right" }) -- largeur fixe, lisible sans être envahissante
 
 	vim.wo[state.win].number = false
 	vim.wo[state.win].relativenumber = false

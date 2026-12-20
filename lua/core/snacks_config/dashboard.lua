@@ -79,7 +79,7 @@ function M.config()
 				{
 					icon = "✅",
 					key = "s",
-					desc = "Vérifier la configuration",
+					desc = "Vérifier la configuration (prend quelques secondes)",
 					action = ":checkhealth nvcrafted",
 				},
 				{

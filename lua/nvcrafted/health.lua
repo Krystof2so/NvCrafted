@@ -7,6 +7,8 @@
 -- *                                                                *
 -- * Vérifications réalisées :                                      *
 -- * - Compare la version installée avec la dernière version stable *
+-- * - Lance lua_ls sur l'ensemble des fichiers dans 'lua/'         *
+-- *   (prend quelques secondes pour une vérification complète)     *
 -- ******************************************************************
 
 local M = {}
@@ -44,6 +46,65 @@ local function get_latest_version_from_github()
 		return vim.version.parse(vim.json.decode(result.stdout).tag_name)
 	end)
 	return ok and version or nil
+end
+
+--- Liste les fichiers .lua de la configuration contenant erreurs ou avertissements
+--- (un seul lancement de lua_ls en mode --check sur tout le dossier lua/)
+--- @return string[]|nil : chemins relatifs à lua/, triés ; nil si l'analyse a échoué
+local function get_files_with_issues()
+	-- Chemin du répertoire Lua (chemin logique) :
+	local lua_dir = vim.fn.stdpath("config") .. "/lua"
+	-- liens symboliques éventuels résolus ou chemin logique :
+	local root = (vim.uv.fs_realpath(lua_dir) or lua_dir) .. "/"
+	-- Générer un fichier temporaire (à la racine de nvim) pour l'analyse :
+	local tmp = vim.fn.tempname()
+	vim.fn.mkdir(tmp, "p")
+	local luarc, report = tmp .. "/luarc.json", tmp .. "/check.json"
+	-- Ecriture du fichier de configuration 'luarc' (lu par lua_ls en mode 'check') :
+	vim.fn.writefile({
+		vim.json.encode({ -- Cf. https://luals.github.io/wiki/configuration/
+			runtime = { version = "LuaJIT" }, -- vise Lua 5.1
+			diagnostics = { globals = { "vim", "Snacks" } }, -- variables globales utilisées
+			workspace = {
+				library = { vim.env.VIMRUNTIME }, -- ajoute le RUNTIME de Neovim
+				checkThirdParty = false,
+			}, -- Evite les bibliothèques tierces
+		}),
+	}, luarc)
+	-- Lancement de Lua_ls :
+	local ok, result = pcall(function()
+		return vim.system({
+			"lua-language-server",
+			"--check", -- Active le mode 'analyse'
+			root, -- sur lua/
+			"--checklevel=Warning", -- Niveau 'warning' et 'error'
+			"--configpath=" .. luarc,
+			"--logpath=" .. tmp, -- Redirige vers le fichier temporaire
+			"--check_out_path=" .. report, -- Rapport json
+		}, { text = true }):wait(60000) -- Stop si > 1mn
+	end)
+	-- Lecture du rapport d'analyse :
+	local data
+	if vim.fn.filereadable(report) == 1 then -- si fichier existe et lisible
+		local decoded, parsed = pcall(vim.json.decode, table.concat(vim.fn.readfile(report), "\n")) -- liste de lignes recollée en une chaîne
+		data = decoded and parsed or nil
+	elseif ok and result.code == 0 then
+		data = {} -- pas de rapport et code 0 : rien à signaler
+	end
+	vim.fn.delete(tmp, "rf") -- Supprime le fichier temporaire
+	-- Si échec de l'analyse :
+	if not data then
+		return nil
+	end
+	-- Rapport transformé en une liste de chemins relatifs triés :
+	local files = {}
+	for local_file in pairs(data) do
+		-- !! 'vim.uri.to_fname' à partir de nvim 0.13
+		local relative_path = vim.uri.to_fname(local_file):sub(#root + 1)
+		table.insert(files, relative_path)
+	end
+	table.sort(files)
+	return files -- string[]
 end
 
 -- ===============================================================
@@ -89,9 +150,16 @@ local function check_neovim_version()
 	end
 end
 
-local function other_check()
-	health.start(display_submodule("Autres vérifications à venir..."))
-	health.info("Présence ou non d'outils externes, outils optionnels, serveurs LSP...")
+local function check_config_warnings()
+	health.start(display_submodule("Analyse de la configuration (lua_ls)"))
+	local files = get_files_with_issues() -- string[]
+	if not files then
+		health.warn("L'analyse de la configuration a échoué")
+	elseif #files == 0 then
+		health.ok("Aucun avertissement ni erreur dans la configuration")
+	else
+		health.warn("Fichiers contenant des avertissements ou des erreurs", files)
+	end
 end
 
 -- ===============================================================
@@ -99,7 +167,7 @@ end
 -- ===============================================================
 function M.check()
 	check_neovim_version()
-	other_check()
+	check_config_warnings()
 end
 
 return M

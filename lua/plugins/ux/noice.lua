@@ -22,8 +22,6 @@ return {
 	dependencies = {
 		"MunifTanjim/nui.nvim",
 	},
-	---@module 'noice'
-	---@type NoiceConfig
 	opts = {
 		-- ================================================================
 		-- Messages : interceptés par Noice, routés vers nvim-notify
