@@ -4,7 +4,7 @@
 -- * Options générales pour Neovim *
 -- *********************************
 --
-local opt = vim.opt
+local opt = vim.o
 
 -- ***************************
 -- * 1. Comportement général *
